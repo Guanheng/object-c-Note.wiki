@@ -1,5 +1,5 @@
 <a name = "doc"></a>
-###02-文档安装
+###01-文档安装
 - 文档安装路径?
 	- ~/Library/Developer/Shared/Documentation/DocSets
 - 什么是cocoa touch?
@@ -10,7 +10,7 @@
 	- sample code.
 
 <a name = "creatIos"></a>
-###03-创建iOS程序
+###02-创建iOS程序
 - 有哪些项目类型?
 	- iOS/watchOS/tvOS/OS X.
 - 有哪些iOS程序模板?
