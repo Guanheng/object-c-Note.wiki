@@ -175,7 +175,121 @@
 - CGRectOffset函数的含义?
 	- 在某一个frame大小不变的情况下,进行偏移. 
 
-<a name = "18"></a>
-###18-小飞机-动态添加四个按钮(代码)
-- `-(void)addTarget:(nullable id)target action:(SEL)action forControlEvents:(UIControlEvents)controlEvents;`三个参数的含义?
-	- 在controlEvents触发的时候执行target的action方法.
+<a name= "18"></a>
+###18-小飞机-监听四个按钮的点击事件(代码)
+- -(void)addTarget:(nullable id)target action:(SEL)action forControlEvents:(UIControlEvents)controlEvents;三个参数的含义?
+	- 某个继承uicontrol的控件 在controlEvents触发的时候 执行target的action方法.
+
+<a name= "19"></a>	
+###19-小飞机-实现移动功能
+- 当复用代码的时候,如果有涉及到不一样的东西(offset,图片名字,tag)都需要对这个复用代码的方法添加参数.
+- 如果在A方法中调用B方法中创建的某个对象,如果拿不到,那么就应该整一个全局的属性,再B方法创建完成后赋值.
+
+<a name= "20"></a>	
+###20-通过center修改位置
+- center是CGPoint类型,是view正中间的点
+
+<a name= "21"></a>
+###21-通过frame修改大小
+- 通过frame修改大小时左上角原点不动
+
+<a name= "22"></a>
+###22-通过bounds修改大小
+- bounds 和 frame 都是CGRect的类型
+- bounds 默认的原点是 0,0
+- 通过bounds修改大小时中心点不动
+- 小结:center只能修改位置,bounds只能修改大小,frame既能修改位置也能修改大小
+
+<a name= "23"></a>
+###23-通过transform修改位置(平移)
+- CGAffineTransformMakeTranslation(**X偏移量**, **Y偏移量**);
+- CGAffineTransformTranslate(**在某个transform的基础上-一般为自身**, **X偏移量**, **Y偏移量**);
+
+<a name= "24"></a>
+###24-通过transform修改大小(缩放)
+- CGAffineTransformMakeScale(**宽缩放的倍数**, **高缩放的倍数**);
+- CGAffineTransformScale(**在某个transform的基础上-一般为自身**, **宽缩放的倍数**, **高缩放的倍数**);
+
+<a name= "25"></a>
+###25-通过transform进行旋转(旋转)
+- CGAffineTransformMakeRotation(**旋转的弧度**);
+- CGAffineTransformRotate(**在某个transform的基础上-一般为自身**, **旋转的弧度**);
+
+<a name= "26"></a>
+###26-恢复transform形变
+- 在发生形变的时候苹果推荐使用transform.
+- 形变的时候frame发生变化,bounds不发生变化.
+- CGAffineTransformIdentity的含义?
+	- 最原始的transform
+
+<a name= "27"></a>
+###27-添加和删除视图以及所有子视图
+- 如何查看层级结构?
+	- 跑起来以后,点那个第一条竖线右边的.长方形的图标.
+- 如何删除某个子视图?
+	- 调需要删除的姿势图的 removeFromSuperview.
+- 如何获取当前视图的所有子视图?
+	- 	subviews.
+- isKindOfClass 和 isMemberOfClass 的区别?
+	- kind 是这个类型或这个类型的子类.
+	- member 只判断这个类型.
+
+<a name= "28"></a>
+###28-关于frame和bounds
+- frame 是一个以**父视图**为坐标系的位置
+- bounds 是一个以**自身**为坐标系的位置
+- 如果改变了bounds 那么会影响子控件的显示位置
+
+<a name= "29"></a>
+###29-头尾式动画(了解)
+- [UIView beginAnimations:nil context:nil];
+	- 准备开始动画
+- [UIView setAnimationDuration:5];
+	- 	设置时间
+- [UIView commitAnimations];
+	- 	提交动画(真正开始做动画)
+
+<a name= "30"></a>	
+###30-块动画
+- `+(void)animateWithDuration:(NSTimeInterval)duration
+                 animations:(void (^)(void))animations
+                 completion:(void (^__nullable)(BOOL finished))completion;`
+
+- `+(void)animateWithDuration:(NSTimeInterval)duration
+                 animations:(void (^)(void))animations;`
+
+- `+(void)animateWithDuration:(NSTimeInterval)**duration**
+                      delay:(NSTimeInterval)**delay**
+     usingSpringWithDamping:(CGFloat)**dampingRatio**
+      initialSpringVelocity:(CGFloat)**velocity**
+                    options:(UIViewAnimationOptions)**options**
+                 animations:(void (^)(void))**animations**
+                 completion:(void (^__nullable)(BOOL finished))**completion**;`
+   - duration : 动画时间
+   - delay : 延迟时间
+   - dampingRatio : 阻尼系数(弹性) 越小越弹
+   - velocity : 速率
+   - options : 选项
+   - animations : 做动画的代码块
+   - completion : 动画完成的代码块 "回调"
+   
+<a name= "31"></a>
+###31-咻一咻界面搭建
+- 使用数码测色计
+- 使用RGB的形式设置颜色
+- `-(void)insertSubview:(UIView *)view belowSubview:(UIView *)siblingSubview;`
+	- 再siblingSubview下面添加view
+- `-(void)insertSubview:(UIView *)view aboveSubview:(UIView *)siblingSubview;`
+	- 再siblingSubview上面添加view	
+	
+<a name= "32"></a>
+###32-咻一咻功能实现
+- 不设置延时的for循环为什么效果不对?
+	- 可以理解为计算机速度很快,相当于一瞬间创建了很多view,并且一起做动画.
+- 动画完成时记得务必移除控件.	
+
+<a name= "33"></a>
+###33-KSImage插件以及快捷键技巧
+- command 全部
+- option 一个
+- shift 选中
